@@ -16,8 +16,9 @@ to see how CNN depth affects classification performance.
 ## Data
 
 [Augmented Alzheimer MRI Dataset](https://www.kaggle.com/datasets/uraninjo/augmented-alzheimer-mri-dataset)
-on Kaggle, organised into the four stage classes above. The images are not stored
-in this repo — download them from Kaggle.
+on Kaggle, organised into the four stage classes above. The images were
+pre-augmented by the dataset author (rotation, flipping, scaling and colour
+changes), not augmented in the notebook.
 3,000 images per class were sampled at random for a balanced 12,000-image dataset.
 
 **Why not all ~40,000 images?** The full dataset is class-imbalanced (e.g.
@@ -27,9 +28,9 @@ overall while performing poorly on rarer stages. Randomly sampling 3,000 images
 per class gives a balanced dataset, avoids ordering bias in the original
 folders, and makes the CNN-depth comparison fair — accuracy differences reflect
 the architecture, not class imbalance. It also keeps training time manageable
-across five CNN depths at 20 epochs each.
-Images are resized to 75×75 pixels, normalised to [0, 1], augmented (flips,
-rotation, zoom, shear, crop) and split 80% training / 20% testing.
+across five CNN depths at 50 epochs each.
+Images are resized to 75×75 pixels, normalised to [0, 1] and split
+80% training / 20% testing.
 
 ## Approach
 
@@ -42,7 +43,7 @@ A series of CNN architectures of progressively increasing depth, from an initial
 - Dropout to reduce overfitting
 - Fully connected layers for the 4-class output
 
-Trained for 20 epochs with categorical cross-entropy loss and the Adam optimiser
+Trained for 50 epochs with categorical cross-entropy loss and the Adam optimiser
 (TensorFlow / Keras), with scikit-image for image handling and
 matplotlib/seaborn for training-history plots.
 
