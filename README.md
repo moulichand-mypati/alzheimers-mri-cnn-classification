@@ -15,8 +15,19 @@ to see how CNN depth affects classification performance.
 
 ## Data
 
-Augmented Alzheimer's MRI Dataset, organised into the four stage classes above.
+[Augmented Alzheimer MRI Dataset](https://www.kaggle.com/datasets/uraninjo/augmented-alzheimer-mri-dataset)
+on Kaggle, organised into the four stage classes above. The images are not stored
+in this repo — download them from Kaggle.
 3,000 images per class were sampled at random for a balanced 12,000-image dataset.
+
+**Why not all ~40,000 images?** The full dataset is class-imbalanced (e.g.
+NonDemented has far more images than ModerateDemented), so training on all of it
+as-is would bias the CNN towards the majority classes and could look accurate
+overall while performing poorly on rarer stages. Randomly sampling 3,000 images
+per class gives a balanced dataset, avoids ordering bias in the original
+folders, and makes the CNN-depth comparison fair — accuracy differences reflect
+the architecture, not class imbalance. It also keeps training time manageable
+across five CNN depths at 20 epochs each.
 Images are resized to 75×75 pixels, normalised to [0, 1], augmented (flips,
 rotation, zoom, shear, crop) and split 80% training / 20% testing.
 
@@ -59,4 +70,6 @@ Clone the repo, install the dependencies and run `code.ipynb`:
 pip install tensorflow keras scikit-image matplotlib seaborn
 ```
 
-The MRI dataset is included in `augmented-alzheimer-mri-dataset/`.
+Download the dataset from
+[Kaggle](https://www.kaggle.com/datasets/uraninjo/augmented-alzheimer-mri-dataset)
+and point the notebook at the extracted folder.
